@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Car Insurance Deductible Calculator — $500 vs $1,000 Break-Even | AutoCalcHub</title>
+  <meta name="description" content="Should you raise your car insurance deductible? Compare $250, $500, $1,000, $2,000 and $2,500: what you save a year, how often you can claim before it backfires, and the expected 5-year result.">
+  <link rel="canonical" href="https://autocalchub.com/tools/car-insurance-deductible-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AutoCalcHub">
+  <meta property="og:title" content="Car Insurance Deductible Calculator — $500 vs $1,000 Break-Even">
+  <meta property="og:description" content="Should you raise your car insurance deductible? Compare $250, $500, $1,000, $2,000 and $2,500: what you save a year, how often you can claim before it backfires, and the expected 5-year result.">
+  <meta property="og:url" content="https://autocalchub.com/tools/car-insurance-deductible-calculator.html">
+  <meta property="og:image" content="https://autocalchub.com/assets/img/og/tools-car-insurance-deductible-calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Car Insurance Deductible Calculator: $500 vs $1,000 (Break-Even)">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH1JYG24PK"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZH1JYG24PK');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+  <style>
+    .tool-page{max-width:820px;margin:0 auto;padding:3rem 2rem 5rem}
+    .tool-header{margin-bottom:2.5rem}
+    .tool-header h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;letter-spacing:-0.02em;color:var(--charcoal);margin-bottom:0.5rem}
+    .tool-header p{color:var(--mid);font-size:1rem}
+    .calc-card{background:white;border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem}
+    .calc-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--charcoal);margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:2px solid var(--orange)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+    .form-group{display:flex;flex-direction:column;gap:0.4rem}
+    label{font-size:0.85rem;font-weight:500;color:var(--mid)}
+    .hint{font-size:0.75rem;color:var(--light);line-height:1.5}
+    .input-wrap{position:relative}
+    .input-prefix,.input-suffix{position:absolute;top:50%;transform:translateY(-50%);font-size:0.9rem;color:var(--light);font-weight:500;pointer-events:none}
+    .input-prefix{left:0.875rem}
+    .input-suffix{right:0.875rem}
+    input[type="number"]{width:100%;padding:0.75rem 0.875rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.95rem;font-family:'Inter',sans-serif;color:var(--charcoal);background:white;transition:border-color 0.2s;-moz-appearance:textfield}
+    input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    input[type="number"]:focus,select:focus{outline:none;border-color:var(--orange)}
+    .has-prefix input{padding-left:2rem}
+    .has-suffix input{padding-right:3rem}
+    select{width:100%;padding:0.75rem 0.875rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.95rem;font-family:'Inter',sans-serif;color:var(--charcoal);background:white;cursor:pointer}
+    .calc-btn{width:100%;margin-top:1.5rem;background:var(--navy);color:white;border:none;border-radius:8px;padding:0.875rem;font-size:1rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:background 0.2s}
+    .calc-btn:hover{background:var(--navy-mid)}
+    .results{display:none}
+    .results.show{display:block;margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--border)}
+    .verdict-box{border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;text-align:center;background:var(--navy)}
+    .verdict-box h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;color:white;margin:0 0 0.4rem}
+    .verdict-box .big{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--orange);display:block;margin:0.5rem 0}
+    .verdict-box p{color:rgba(255,255,255,0.75);font-size:0.9rem;margin:0;line-height:1.6}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+    .row{display:flex;justify-content:space-between;align-items:baseline;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.88rem;gap:1rem}
+    .row:last-child{border-bottom:none;font-weight:600;color:var(--charcoal);padding-top:0.75rem}
+    .row span:first-child{color:var(--mid)}
+    .row span:last-child{color:var(--charcoal);font-weight:500;white-space:nowrap}
+    .row.warn span:last-child{color:#c62828}
+    .row.good span:last-child{color:#2e7d32}
+    .note{background:var(--off-white);border-radius:10px;padding:1.25rem;font-size:0.88rem;color:var(--mid);line-height:1.7}
+    .note strong{color:var(--charcoal)}
+    .disclaimer{background:#fff8e6;border:1px solid #f0d585;border-radius:10px;padding:1.1rem 1.25rem;font-size:0.82rem;color:#7a5c00;line-height:1.6;margin-top:1rem}
+    .content-section h2{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--charcoal);margin:2rem 0 0.75rem}
+    .content-section h3{font-size:1.05rem;font-weight:600;color:var(--charcoal);margin:1.5rem 0 0.5rem}
+    .content-section p,.content-section li{color:var(--mid);line-height:1.8;font-size:0.95rem}
+    .content-section ul,.content-section ol{margin:0.75rem 0 1rem 1.5rem}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;border-radius:8px}
+    table{width:100%;min-width:440px;border-collapse:collapse;font-size:0.9rem;margin:0}
+    th{background:var(--navy);color:white;padding:0.75rem 1rem;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600}
+    td{padding:0.65rem 1rem;border-bottom:1px solid var(--border);color:var(--mid)}
+    tr:last-child td{border-bottom:none}
+    tr:nth-child(even) td{background:#fafafa}
+    @media(max-width:640px){.form-grid,.two-col{grid-template-columns:1fr}.row{flex-direction:column;align-items:flex-start;gap:0.15rem;padding:0.7rem 0}.row span:first-child{font-size:0.82rem;line-height:1.4}.row span:last-child{white-space:normal;font-size:0.95rem;color:var(--charcoal)}.row:last-child{padding-top:0.85rem}.calc-card{padding:1.5rem 1.25rem}table{font-size:0.82rem}th,td{padding:0.5rem 0.6rem}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "image": "https://autocalchub.com/assets/img/og/tools-car-insurance-deductible-calculator.jpg",
+    "name": "Car Insurance Deductible Calculator: $500 vs $1,000 (Break-Even)",
+    "url": "https://autocalchub.com/tools/car-insurance-deductible-calculator.html",
+    "description": "Calculates the premium saving, break-even claim frequency and expected value of raising a car insurance deductible, using NerdWallet/Quadrant median savings and ISO claim frequency.",
+    "datePublished": "2026-11-23",
+    "dateModified": "2026-11-23",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AutoCalcHub",
+      "url": "https://autocalchub.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://autocalchub.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://autocalchub.com/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Car Insurance Deductible Calculator: $500 vs $1,000 (Break-Even)",
+        "item": "https://autocalchub.com/tools/car-insurance-deductible-calculator.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- HEADER:START -->
+<nav>
+  <a href="/" class="logo">Auto<span>Calc</span>Hub</a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/tools/">Tools</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/glossary/">Glossary</a></li>
+    <li><a href="/about.html">About</a></li>
+  </ul>
+
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<!-- HEADER:END -->
+<div class="tool-page">
+  <div class="tool-header">
+    <h1>Car Insurance Deductible Calculator: $500 vs $1,000 (Break-Even)</h1>
+    <p>A higher deductible lowers your premium every year, but costs you more in the year you file a claim. Enter your premium and the two deductibles you're choosing between. The calculator shows what you save, how often you'd have to claim for the lower deductible to win, and what the choice is worth at the claim rate you expect.</p>
+  </div>
+
+  <div class="calc-card">
+    <h2>🛡️ Your Policy</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="prem">Full-Coverage Premium per Year Now</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="prem" value="1613" min="0" step="10"></div>
+        <span class="hint">Liability + collision + comprehensive. US average in 2024: $1,613 (NAIC).</span>
+      </div>
+      <div class="form-group">
+        <label for="d1">Deductible You Have Now</label>
+        <select id="d1"><option value="250">$250</option><option value="500" selected>$500</option><option value="1000">$1,000</option><option value="2000">$2,000</option></select>
+        <span class="hint">Use the same deductible for collision and comprehensive.</span>
+      </div>
+      <div class="form-group">
+        <label for="d2">Higher Deductible You're Considering</label>
+        <select id="d2"><option value="500">$500</option><option value="1000" selected>$1,000</option><option value="2000">$2,000</option><option value="2500">$2,500</option></select>
+      </div>
+      <div class="form-group">
+        <label for="quote">Quoted Premium at the Higher Deductible (optional)</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="quote" value="" min="0" step="10" placeholder="Leave blank to estimate"></div>
+        <span class="hint">Blank uses average savings from NerdWallet's analysis of Quadrant rate data.</span>
+      </div>
+      <div class="form-group">
+        <label for="freq">How Often You Expect to File a Claim</label>
+        <select id="freq"><option value="0.05">Rarely — once in 20 years</option><option value="0.0811" selected>Average — once in 12 years</option><option value="0.1">Once in 10 years</option><option value="0.2">Once in 5 years</option><option value="0.3333">Once in 3 years</option><option value="0.5">Once in 2 years</option></select>
+        <span class="hint">Average = 8.1 collision and comprehensive claims per 100 cars a year (ISO, 2024).</span>
+      </div>
+      <div class="form-group">
+        <label for="cash">Emergency Savings You Could Use</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="cash" value="2000" min="0" step="250"></div>
+        <span class="hint">Cash you could pay a deductible from tomorrow without borrowing.</span>
+      </div>
+      <div class="form-group">
+        <label for="cap">Loan or Lease Deductible Limit</label>
+        <select id="cap"><option value="0" selected>No loan or lease / no limit</option><option value="500">Contract caps it at $500</option><option value="1000">Contract caps it at $1,000</option></select>
+        <span class="hint">Many loan and lease contracts set a maximum deductible. Check yours.</span>
+      </div>
+    </div>
+
+    <div class="results" id="results">
+      <div class="verdict-box">
+        <h3 id="vTitle"></h3>
+        <span class="big" id="vBig"></span>
+        <p id="vSub"></p>
+      </div>
+
+      <div class="two-col">
+        <div class="calc-card" style="margin:0">
+          <h2>This Change</h2>
+          <div class="row"><span>Premium now</span><span id="rNow"></span></div>
+          <div class="row"><span id="rNewL">Premium at higher deductible</span><span id="rNew"></span></div>
+          <div class="row"><span>Yearly saving</span><span id="rSave"></span></div>
+          <div class="row"><span>Extra you pay per claim (at most)</span><span id="rGap"></span></div>
+          <div class="row"><span>Lower deductible wins only if you claim more than</span><span id="rBE"></span></div>
+          <div class="row"><span>Expected net per year at your claim rate</span><span id="rNet"></span></div>
+        </div>
+        <div class="calc-card" style="margin:0">
+          <h2>Over Five Years</h2>
+          <div class="row"><span>Premium saved</span><span id="r5Save"></span></div>
+          <div class="row"><span>Expected extra deductibles paid</span><span id="r5Gap"></span></div>
+          <div class="row"><span>Chance of a claim before the savings cover one gap</span><span id="rProb"></span></div>
+          <div class="row"><span>Your cash covers the higher deductible?</span><span id="rCash"></span></div>
+          <div class="row"><span>Expected five-year result</span><span id="r5Net"></span></div>
+        </div>
+      </div>
+
+      <div class="calc-card" style="margin:0 0 1.5rem">
+        <h2>Every Step Up From Your Deductible (Estimated)</h2>
+        <div id="ladder"></div>
+      </div>
+
+      <div class="note" id="mainNote"></div>
+      <div class="disclaimer">⚠️ <strong>Averages, not your quote.</strong> Estimated savings use NerdWallet's national median percentages; your insurer's actual difference can be bigger or smaller, so the quoted-premium box always gives the better answer. Claim rates vary with where you live, park and drive. This is a planning tool, not insurance advice.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>How the Break-Even Works</h2>
+    <p>Raising your deductible from $500 to $1,000 does two things. It lowers your premium every year, claim or no claim. And in any year you file a collision or comprehensive claim, it costs you up to $500 more. Divide that $500 by the yearly saving and you get the break-even: <strong>if you'd file a claim more often than once every that-many years, keep the lower deductible</strong>.</p>
+    <p>At the 2024 average full-coverage premium of $1,613, the 12.8% saving NerdWallet found for a $500 → $1,000 move is about $206 a year. $500 ÷ $206 = 2.4 years. The average driver files a collision or comprehensive claim about once every 12 years, so for most people the higher deductible comes out about $166 a year ahead.</p>
+
+    <h2>What Each Step Up Saves</h2>
+    <p>NerdWallet ran more than 400 million rates from Quadrant Information Services, changing only the deductible on a full-coverage policy. The national median savings:</p>
+    <div class="table-wrap">
+      <table style="min-width:0;">
+        <thead><tr><th>Deductible change</th><th>Premium saving</th><th>On $1,613 a year</th><th>Break-even</th></tr></thead>
+        <tbody>
+          <tr><td style="white-space:nowrap;">$250→$500</td><td>10.4%</td><td>$168</td><td>1 claim per 1.5 yrs</td></tr>
+          <tr><td style="white-space:nowrap;">$500→$1,000</td><td>12.8%</td><td>$206</td><td>1 claim per 2.4 yrs</td></tr>
+          <tr><td style="white-space:nowrap;">$1,000→$2,000</td><td>13.5%</td><td>$218</td><td>1 claim per 4.6 yrs</td></tr>
+          <tr><td style="white-space:nowrap;">$2,000→$2,500</td><td>6.1%</td><td>$98</td><td>1 claim per 5.1 yrs</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The saving grows in dollars as you go up, but the gap you'd pay per claim grows faster. That's why the break-even stretches from 1.5 years to 5 years, and why the jump to $2,000 only suits drivers who rarely claim and have the cash on hand.</p>
+
+    <h2>Why the Calculator Uses the Full Gap</h2>
+    <p>The extra you pay per claim is <em>at most</em> the difference between the deductibles. A $700 windshield claim costs you $200 more at a $1,000 deductible, not $500. Treating every claim as the full gap makes the higher deductible look slightly worse than it really is, so if the calculator still says raise it, the real answer is a clearer yes.</p>
+
+    <h2>When to Keep the Lower Deductible</h2>
+    <ul>
+      <li><strong>You couldn't pay the higher deductible tomorrow.</strong> The saving only helps if a claim doesn't send you to a credit card.</li>
+      <li><strong>You claim more than the average.</strong> A teen driver in the household, street parking in a high-theft area, hail country or a long daily commute all push your claim rate up.</li>
+      <li><strong>Your loan or lease forbids it.</strong> Lenders and lessors often cap the deductible, commonly at $1,000.</li>
+      <li><strong>The car is old and cheap.</strong> Then the better question may be whether to carry collision at all — run the <a href="drop-full-coverage-calculator.html" style="color:var(--orange);text-decoration:none;">drop full coverage calculator</a>.</li>
+    </ul>
+    <p>The full walk-through, with the numbers for different premiums, is in <a href="../blog/should-you-raise-your-car-insurance-deductible.html" style="color:var(--orange);text-decoration:none;">Should You Raise Your Car Insurance Deductible?</a></p>
+
+    <div class="sources" style="margin-top:2rem;font-size:0.85rem;line-height:1.7;color:var(--mid);">
+      <h3 style="margin:0 0 0.5rem;font-size:0.95rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--charcoal);">Sources</h3>
+      <ul style="margin:0;padding-left:1.25rem;">
+        <li><a href="https://www.nerdwallet.com/insurance/auto/news/raise-deductible-savings/" rel="noopener" target="_blank" style="color:var(--orange);text-decoration:none;">NerdWallet — how much raising your deductible saves (Quadrant Information Services rate data, July 2026)</a></li>
+        <li><a href="https://www.iii.org/fact-statistic/facts-statistics-auto-insurance" rel="noopener" target="_blank" style="color:var(--orange);text-decoration:none;">Insurance Information Institute — auto insurance claims frequency and severity (ISO, 2024)</a></li>
+        <li><a href="https://content.naic.org/sites/default/files/2024-adb-average-premium-supplement.pdf" rel="noopener" target="_blank" style="color:var(--orange);text-decoration:none;">NAIC — 2024 Auto Insurance Database, average premium supplement</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--off-white);border-radius:12px;padding:1.5rem;margin-top:2rem;">
+      <h3 style="margin:0 0 0.75rem;font-size:1rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--charcoal);">Related Guides &amp; Tools</h3>
+      <ul style="margin:0;padding-left:1.25rem;color:var(--mid);font-size:0.9rem;line-height:1.8;">
+        <li><a href="../blog/should-you-raise-your-car-insurance-deductible.html" style="color:var(--orange);text-decoration:none;">Should You Raise Your Car Insurance Deductible?</a></li>
+        <li><a href="drop-full-coverage-calculator.html" style="color:var(--orange);text-decoration:none;">Drop Full Coverage Calculator</a></li>
+        <li><a href="../blog/is-full-coverage-worth-it-on-an-older-car.html" style="color:var(--orange);text-decoration:none;">Is Full Coverage Worth It on an Older Car?</a></li>
+        <li><a href="car-insurance-estimator.html" style="color:var(--orange);text-decoration:none;">Car Insurance Cost Estimator</a></li>
+        <li><a href="../blog/how-to-lower-your-car-insurance-premium.html" style="color:var(--orange);text-decoration:none;">How to Lower Your Car Insurance Premium</a></li>
+        <li><a href="gap-insurance-calculator.html" style="color:var(--orange);text-decoration:none;">GAP Insurance Calculator</a></li>
+        <li><a href="totaled-car-settlement-calculator.html" style="color:var(--orange);text-decoration:none;">Totaled Car Settlement Calculator</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+<!-- FOOTER:START -->
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-logo">Auto<span>Calc</span>Hub</a>
+    <div class="footer-links">
+      <a href="/about.html">About</a>
+      <a href="/methodology.html">How We Calculate</a>
+      <a href="/editorial-policy.html">Editorial Policy</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossary/">Glossary</a>
+    </div>
+    <p class="footer-copy">© 2026 autocalchub.com · For informational use only</p>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+<script src="../assets/js/components.js"></script>
+<script>
+var STEP = {250:0.104, 500:0.128, 1000:0.135, 2000:0.061};
+var LV = [250, 500, 1000, 2000, 2500];
+function money(x){ return (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US'); }
+function factor(a, b){ var f = 1; for (var i = LV.indexOf(a); i < LV.indexOf(b); i++) f *= 1 - STEP[LV[i]]; return f; }
+function yrs(y){ return y >= 100 ? '100+ years' : (Math.round(y * 10) / 10) + ' years'; }
+function calculate(){
+  var prem = parseFloat(document.getElementById('prem').value) || 0;
+  var d1 = parseInt(document.getElementById('d1').value, 10), d2 = parseInt(document.getElementById('d2').value, 10);
+  var q = parseFloat(document.getElementById('quote').value);
+  var lam = parseFloat(document.getElementById('freq').value);
+  var cash = parseFloat(document.getElementById('cash').value) || 0;
+  var cap = parseInt(document.getElementById('cap').value, 10);
+  var vT = document.getElementById('vTitle'), vB = document.getElementById('vBig'), vS = document.getElementById('vSub');
+  if (d2 <= d1) {
+    vT.textContent = 'Pick a Higher Deductible'; vB.textContent = '—';
+    vS.textContent = 'The deductible you\'re considering has to be higher than the one you have now.';
+    ['rNow','rNew','rSave','rGap','rBE','rNet','r5Save','r5Gap','rProb','rCash','r5Net'].forEach(function(id){ document.getElementById(id).textContent = '—'; });
+    document.getElementById('ladder').innerHTML = ''; document.getElementById('mainNote').innerHTML = '';
+    document.getElementById('results').className = 'results show'; return;
+  }
+  var quoted = q > 0;
+  var newP = quoted ? q : prem * factor(d1, d2);
+  var save = prem - newP, gap = d2 - d1;
+  var be = save > 0 ? gap / save : Infinity;
+  var expGap = lam * gap, net = save - expGap;
+  var prob = save > 0 ? 1 - Math.exp(-lam * be) : 1;
+  document.getElementById('rNow').textContent = money(prem);
+  document.getElementById('rNewL').textContent = quoted ? 'Quoted premium at ' + money(d2) : 'Estimated premium at ' + money(d2);
+  document.getElementById('rNew').textContent = money(newP);
+  document.getElementById('rSave').textContent = save > 0 ? money(save) + ' (' + money(save / 12) + '/mo)' : 'None';
+  document.getElementById('rGap').textContent = money(gap);
+  document.getElementById('rBE').textContent = save > 0 ? 'one claim every ' + yrs(be) : 'any claims at all';
+  var rn = document.getElementById('rNet'); rn.textContent = (net >= 0 ? '+' : '') + money(net); rn.parentNode.className = 'row ' + (net >= 0 ? 'good' : 'warn');
+  document.getElementById('r5Save').textContent = money(save * 5);
+  document.getElementById('r5Gap').textContent = money(expGap * 5);
+  document.getElementById('rProb').textContent = save > 0 ? Math.round(prob * 100) + '%' : '—';
+  var rc = document.getElementById('rCash'); rc.textContent = cash >= d2 ? 'Yes' : 'No — ' + money(d2 - cash) + ' short'; rc.parentNode.className = 'row ' + (cash >= d2 ? 'good' : 'warn');
+  document.getElementById('r5Net').textContent = (net >= 0 ? '+' : '') + money(net * 5);
+
+  if (cap && d2 > cap) {
+    vT.textContent = 'Your Contract Won\'t Allow It'; vB.textContent = 'Max ' + money(cap);
+    vS.textContent = 'Your loan or lease caps the deductible at ' + money(cap) + '. Compare up to that level, and revisit once the car is paid off.';
+  } else if (save <= 0) {
+    vT.textContent = 'No Saving — Keep ' + money(d1); vB.textContent = money(0) + ' a year';
+    vS.textContent = 'The higher deductible doesn\'t lower your premium, so it only adds risk.';
+  } else if (net <= 0) {
+    vT.textContent = 'Keep the ' + money(d1) + ' Deductible'; vB.textContent = money(-net) + ' a year';
+    vS.textContent = 'At one claim every ' + yrs(1 / lam) + ', you\'d expect to pay more in extra deductibles than the ' + money(save) + ' a year you save. The lower deductible wins unless you claim less than once every ' + yrs(be) + '.';
+  } else if (cash < d2) {
+    vT.textContent = 'Worth It Once You Have ' + money(d2) + ' Set Aside'; vB.textContent = '+' + money(net) + ' a year';
+    vS.textContent = 'The math favors ' + money(d2) + ', but your savings wouldn\'t cover it today. Build the cushion first, then raise it at renewal.';
+  } else if (net < 25) {
+    vT.textContent = 'A Close Call'; vB.textContent = '+' + money(net) + ' a year';
+    vS.textContent = 'The higher deductible comes out only slightly ahead at your claim rate. Either choice is reasonable; pick the one you\'d sleep better with.';
+  } else {
+    vT.textContent = 'Raise It to ' + money(d2); vB.textContent = '+' + money(net) + ' a year';
+    vS.textContent = 'You save ' + money(save) + ' a year and would need to claim more than once every ' + yrs(be) + ' for ' + money(d1) + ' to win. At your claim rate that\'s about ' + money(net * 5) + ' ahead over five years.';
+  }
+
+  var h = '';
+  for (var i = LV.indexOf(d1) + 1; i < LV.length; i++) {
+    var L = LV[i], nP = prem * factor(d1, L), s = prem - nP, g = L - d1, n = s - lam * g;
+    h += '<div class="row' + (L === d2 ? ' good' : '') + '"><span>' + money(L) + ': ' + money(nP) + '/yr, saves ' + money(s) + ' — wins unless you claim more than once every ' + yrs(g / s) + '</span><span>' + (n >= 0 ? '+' : '') + money(n) + '/yr</span></div>';
+  }
+  document.getElementById('ladder').innerHTML = h;
+
+  document.getElementById('mainNote').innerHTML = '<strong>How this was calculated:</strong> yearly saving = ' + money(prem) + ' − ' + money(newP) + (quoted ? ' (your quote)' : ' (NerdWallet\'s median saving for each step from ' + money(d1) + ' to ' + money(d2) + ')') + ' = ' + money(save) + '. Each claim can cost up to ' + money(gap) + ' more. Break-even = ' + money(gap) + ' ÷ ' + money(save) + ' = ' + (save > 0 ? yrs(be) : '—') + ' per claim. At ' + (Math.round(lam * 1000) / 10) + ' claims per 100 years of driving, the expected extra deductible cost is ' + money(expGap) + ' a year.' + (cash < d2 ? '<br><br><strong>Cash check:</strong> a ' + money(d2) + ' deductible is only a saving if you can pay it without borrowing. At ' + money(save / 12) + ' a month saved, banking the difference covers the gap in about ' + Math.ceil(Math.max(0, d2 - cash) / Math.max(1, save / 12)) + ' months.' : '');
+  document.getElementById('results').className = 'results show';
+}
+['prem','d1','d2','quote','freq','cash','cap'].forEach(function(id){ var e = document.getElementById(id); e.addEventListener('input', calculate); e.addEventListener('change', calculate); });
+calculate();
+</script>
+</body>
+</html>
