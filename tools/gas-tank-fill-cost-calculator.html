@@ -88,7 +88,7 @@
       "url": "https://autocalchub.com"
     },
     "datePublished": "2026-09-28",
-    "dateModified": "2026-11-23"
+    "dateModified": "2026-11-30"
   }
   </script>
   <script type="application/ld+json">
@@ -131,8 +131,9 @@
     <h2>⛽ Your Tank Right Now</h2>
     <div class="form-grid">
       <div class="form-group">
-        <label for="vclass">Vehicle Class</label>
+        <label for="vclass">Vehicle</label>
         <select id="vclass">
+          <optgroup label="By vehicle class">
           <option value="11">Subcompact car — about 11 gal</option>
           <option value="12.4">Compact car — about 12.4 gal</option>
           <option value="14.5" selected>Midsize sedan — about 14.5 gal</option>
@@ -144,9 +145,40 @@
           <option value="19.5">Minivan — about 19.5 gal</option>
           <option value="23">Half-ton pickup — about 23 gal</option>
           <option value="34">Heavy-duty pickup — about 34 gal</option>
+          </optgroup>
+          <optgroup label="Popular 2026 models">
+            <option value="36" data-mpg="19">Ford F-150 (most versions) — 36 gal</option>
+            <option value="33" data-mpg="20">Ram 1500 Crew Cab — 33 gal</option>
+            <option value="32.2" data-mpg="19">Toyota Tundra CrewMax — 32.2 gal</option>
+            <option value="24">Chevrolet Silverado 1500 Crew Cab — 24 gal</option>
+            <option value="18.2" data-mpg="21">Toyota Tacoma Double Cab — 18.2 gal</option>
+            <option value="16.5" data-mpg="24">Ford Maverick (gas) — 16.5 gal</option>
+            <option value="13.8" data-mpg="37">Ford Maverick (hybrid) — 13.8 gal</option>
+            <option value="28" data-mpg="16">Chevrolet Suburban — 28 gal</option>
+            <option value="24" data-mpg="17">Chevrolet Tahoe — 24 gal</option>
+            <option value="23" data-mpg="23">Jeep Grand Cherokee — 23 gal</option>
+            <option value="21.5" data-mpg="19">Jeep Wrangler 4-Door — 21.5 gal</option>
+            <option value="18.5" data-mpg="21">Honda Pilot — 18.5 gal</option>
+            <option value="18" data-mpg="27">Subaru Outback — 18 gal</option>
+            <option value="17.9" data-mpg="23">Ford Explorer — 17.9 gal</option>
+            <option value="17.9" data-mpg="24">Toyota Highlander — 17.9 gal</option>
+            <option value="16.6" data-mpg="28">Subaru Forester — 16.6 gal</option>
+            <option value="15.6" data-mpg="26">Chevrolet Equinox — 15.6 gal</option>
+            <option value="15.3" data-mpg="26">Mazda CX-5 — 15.3 gal</option>
+            <option value="14.5" data-mpg="42">Toyota RAV4 (hybrid) — 14.5 gal</option>
+            <option value="14.5" data-mpg="31">Nissan Rogue — 14.5 gal</option>
+            <option value="14.3" data-mpg="26">Hyundai Tucson — 14.3 gal</option>
+            <option value="14" data-mpg="28">Honda CR-V — 14 gal</option>
+            <option value="19.5" data-mpg="22">Honda Odyssey — 19.5 gal</option>
+            <option value="18" data-mpg="35">Toyota Sienna (hybrid) — 18 gal</option>
+            <option value="14.8" data-mpg="33">Honda Accord — 14.8 gal</option>
+            <option value="13.2" data-mpg="34">Toyota Corolla — 13.2 gal</option>
+            <option value="13" data-mpg="46">Toyota Camry (hybrid) — 13 gal</option>
+            <option value="12.4" data-mpg="36">Honda Civic sedan — 12.4 gal</option>
+          </optgroup>
           <option value="custom">Custom — I know my tank size</option>
         </select>
-        <span class="hint">Sets the tank size below. Your exact figure is in the owner's manual under Capacities.</span>
+        <span class="hint">Pick a class or a 2026 model to set the tank size (and MPG for models). Exact figures are in your owner's manual under Capacities.</span>
       </div>
       <div class="form-group">
         <label for="tank">Tank Size</label>
@@ -273,7 +305,7 @@
         </tbody>
       </table>
     </div>
-    <p>These are class midpoints, not specifications. Within a single nameplate the tank can change with drivetrain and trim — all-wheel-drive versions frequently carry a slightly smaller tank than front-wheel-drive ones, and hybrids give up tank volume to the battery pack while still going further on a fill. Use the table to sanity-check, then put your real number in the box.</p>
+    <p>For exact 2026 figures, the dropdown above includes 27 popular models, and <a href="../blog/cost-to-fill-up-popular-cars-trucks-suvs.html" style="color:var(--orange);text-decoration:none;">this table of 27 trucks, SUVs and cars</a> shows each one's fill cost and range. These are class midpoints, not specifications. Within a single nameplate the tank can change with drivetrain and trim — all-wheel-drive versions frequently carry a slightly smaller tank than front-wheel-drive ones, and hybrids give up tank volume to the battery pack while still going further on a fill. Use the table to sanity-check, then put your real number in the box.</p>
 
     <h2>Filling From a Quarter Tank, Not From Empty</h2>
     <p>This is the part most fill-up calculators skip. If your tank is 14.5 gallons and the needle sits at a quarter, you are buying about 10.9 gallons, not 14.5 — roughly $41 rather than $54. Getting that wrong by a quarter tank is a 25% error on the number you actually care about.</p>
@@ -312,6 +344,7 @@
     <div style="background:var(--off-white);border-radius:12px;padding:1.5rem;margin-top:2rem;">
       <h3 style="margin:0 0 0.75rem;font-size:1rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--charcoal);">Related Guides &amp; Tools</h3>
       <ul style="margin:0;padding-left:1.25rem;color:var(--mid);font-size:0.9rem;line-height:1.8;">
+        <li><a href="../blog/cost-to-fill-up-popular-cars-trucks-suvs.html" style="color:var(--orange);text-decoration:none;">Cost to Fill Up 27 Popular Trucks, SUVs and Cars</a></li>
         <li><a href="../blog/how-much-does-it-cost-to-fill-up-a-car.html" style="color:var(--orange);text-decoration:none;">How Much Does It Cost to Fill Up a Car?</a></li>
         <li><a href="../blog/should-you-fill-up-at-quarter-tank.html" style="color:var(--orange);text-decoration:none;">Should You Fill Up at a Quarter Tank or Run It Lower?</a></li>
         <li><a href="../blog/what-is-a-good-mpg-for-a-car.html" style="color:var(--orange);text-decoration:none;">What Is a Good MPG for a Car?</a></li>
@@ -364,6 +397,8 @@ var priceIn  = document.getElementById('price');
 
 classSel.addEventListener('change', function(){
   if (this.value !== 'custom') { tankIn.value = this.value; }
+  var opt = this.options[this.selectedIndex], m = opt && opt.getAttribute('data-mpg');
+  if (m) { document.getElementById('mpg').value = m; }
   calculate();
 });
 tankIn.addEventListener('input', function(){

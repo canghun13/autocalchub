@@ -1779,6 +1779,35 @@ Bing 8/30에 **대형 SUV·트럭 오너 쿼리가 늘고 있었음**("gmc subur
 4. 후보: **차종별 탱크 용량·주유비 표 페이지**("cost to fill up a silverado" 등 Bing 롱테일) — 탱크 용량은 제조사 사양으로 차종마다 확인 필요(추측 금지). 보험: "collision vs comprehensive deductible", "차량 연식별 보험료".
 5. 금리 갱신 시: Freddie Mac 7.28%(11/19) → cosigner-risk 툴·글·홈 카드 함께. Experian Q3 2026 나오면 사전승인·연체·코사이너 표 갱신.
 
+## 6-39. 11/30 주간 세션: 차종별 주유비 신규 글 + gas-tank 툴 차종 선택 + salary 연봉표
+
+### 자료 판독
+- ⚠️ **정정: Bing PageTraffic은 누적이 아니라 기간 이동형(rolling window)**. 이번에 salary 클릭 99→97, MPG 노출 2,595→2,545처럼 **줄어든 값**이 나옴 → 6-38의 "누적 차이로 최근 순위 역산" 공식은 쓰지 말 것. 주별 비교는 같은 리포트끼리 단순 비교만.
+  - 11/23→11/30: 페이지 합계 노출 14,134→15,118, 클릭 254→251(정체). salary 3,002/97, 평균 4.12→4.29위(완만한 하락 지속). gas-tank 1,682→2,142(+27%)인데 클릭 29→29 → CTR 1.35%. fill-up 1,680/19. MPG 2,545/8(11/23 변경분은 아직 반영 전으로 보임).
+  - 키워드: 차종·탱크 용량별 주유비 롱테일 계속("21.5 gallon tank", "fill up a jeep", "17 gallon tank", "2008 BMW 328i"), "max car payment by salary", "what percentage of salary to spend on car"(3노출 3클릭 1위).
+- **구글 Coverage(11/27자)**: 발견됨 125→129(11/16·11/23 신규 4개). ⚠️ **크롤링됨-미색인 3→33 급증(11/27 하루에 +30)**. 그런데 표(다운로드)에는 여전히 3개만 나옴(표가 차트보다 늦게 갱신). 발견됨이 줄지 않았으므로 **이 30개는 사이트맵 밖 주소일 가능성이 큼**(전체 알려진 주소가 사이트맵 156개보다 많아짐). 다음 주 표에 실제 주소가 나오면 확인할 것: 사이트맵 페이지면 "구글이 크롤은 시작" 신호, 이상한 주소(쿼리 붙은 주소·확장자 없는 주소·assets 파일)면 원인 추적.
+- GA4(11/2~11/29): 활성 643, 404 조회 276(11/15·16 급증분 그대로), **chatgpt.com 유입 첫 등장(세션 2)**. bing 107·ddg 36 세션.
+- AAA 가스: 11/29 약 $3.52(언론 인용, AAA 공식 주간 발표는 미확인). 사이트 $3.72 대비 −5% → **±7% 규칙상 이번엔 클러스터 갱신 안 함, 홈 카드도 $3.72 유지(사이트 내 일관성)**. 다음 AAA 주간 발표가 $3.46 이하이면 전체 갱신.
+
+### 작업
+1. **신규 `blog/cost-to-fill-up-popular-cars-trucks-suvs.html`** (Running Costs) — "How Much Does It Cost to Fill Up a Truck, SUV or Car? 27 Popular 2026 Models". 픽업 7행·SUV 15행·승용/미니밴 6행: 탱크(gal)·만탱크 비용($3.72)·주행가능거리(탱크×EPA 복합연비 트림 범위). F-150·Silverado·Wrangler·RAV4/CR-V/Camry 개별 H2(롱테일 "how much does it cost to fill up a ___"), 탱크 크기별(10~36gal) × 4가격($3.25/$3.72/$4.25/$5.00) 표, 고급유 영향, 경고등 2~3갤런 남음.
+   - **탱크 용량 출처: KBB 2026 사양 페이지 모델별 직접 확인**(차종마다 WebSearch→WebFetch). F-150은 Ford 2026 사양 PDF로 교차 확인: 대부분 36gal, 하이브리드 30.6, 2.7/5.0 단축 휠베이스 23. Ram 1500 33(Warlock·Rebel 26). Maverick 하이브리드 13.8/가솔린 16.5. Explorer 17.9(ST 20.2). RAV4 2026은 하이브리드 전용 14.5. Camry 13(하이브리드 전용). Elantra는 정확한 값 확인 실패로 **제외**(cars.com "about 12").
+   - 확인한 값(재사용용): Tundra CrewMax 32.2·Silverado 1500 Crew 24·Tacoma Double 18.2·Suburban 28·Tahoe 24·Grand Cherokee 23·Wrangler 4D 21.5·Pilot 18.5·Outback 18·Highlander 17.9·Forester 16.6·Equinox 15.6·CX-5 15.3·Rogue 14.5·Tucson 14.3·CR-V 14·Odyssey 19.5·Sienna 18·Accord 14.8·Corolla 13.2·Civic 12.4.
+2. **gas-tank 툴 보강** — "Vehicle" 드롭다운에 `optgroup` "Popular 2026 models" 28개 옵션(27차종) 추가, 모델 선택 시 탱크 + **MPG 자동 입력**(`data-mpg`, Silverado는 트림 편차가 커서 MPG 미지정). 본문에 신규 글 링크. dateModified·sitemap 11-30.
+3. **salary 글 보강**(Bing 클릭 1위, 순위 완만 하락 대응) — "Every Salary From $30,000 to $200,000" 표(35% 가격 상한·10% 월 납입 상한, 11행) + 계산 예시($21,000·5년·7.5% = 월 $421) + 평균 신차 $51,109에 닿으려면 연봉 약 $146,000. dateModified·sitemap 11-30.
+4. 통합: 블로그 허브 95(Running Costs 칩 14)·Latest·홈 히어로 95·최신 카드·llms·sitemap 156·og. 관련글: fill-up 글·쿼터탱크 글·gas-tank 툴·트럭 필요 글 + fill-up 글 본문 문맥 링크. 30일 지난 New 배지 1개 제거(late payment).
+
+### 검증
+- gas-tank 툴: 모델 선택 → 탱크·MPG·결과 갱신, 탱크 직접 수정 시 Custom 전환, JS 오류 0.
+- verify.py ALL PASS(157 files, sitemap 156), 모바일 390px 전체 157페이지 넘침 0, 신규 글 표 4개 모바일 폭 맞춤.
+
+### ⚠️ 다음 세션 필독
+1. **구글 크롤링됨-미색인 33개의 정체** — 표에 주소가 나오면 위 판단 기준대로 처리.
+2. gas-tank 툴 CTR(노출 급증·클릭 정체) — 신규 글·차종 선택 반영 후 변화 확인. 개선 안 되면 title/description 차종 키워드 보강 검토.
+3. MPG 글 CTR, salary 순위(rolling 리포트 단순 비교).
+4. 가스값: AAA 공식 주간 발표 확인, ±7% 넘으면 클러스터 갱신(신규 차종 글 표·본문 금액 포함 — 생성 스크립트 없이 손으로 하면 28행×계산 많으니 `tank×가격` 재계산 스크립트로).
+5. 후보 유지: 보험 "collision vs comprehensive deductible", 금리 갱신(Freddie Mac·Experian Q3).
+
 ## 9. GitHub 작업 방식 안내 (신규 세션 시작 시 참고)
 
 - 이 저장소는 사용자가 매 세션 GitHub Personal Access Token을 직접 발급해서 대화 중에 전달하는 방식으로 운영됨. 토큰이 없으면 clone은 되지만(public repo) push는 불가.
