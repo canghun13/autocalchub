@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tax Refund Car Calculator — Down Payment or Pay Down Your Car Loan | AutoCalcHub</title>
+  <meta name="description" content="Use your tax refund on a car? Compare putting it down on a car you are buying with paying down the loan you have: payment change, interest saved and payoff date, after keeping a cash cushion.">
+  <link rel="canonical" href="https://autocalchub.com/tools/tax-refund-car-calculator.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="AutoCalcHub">
+  <meta property="og:title" content="Tax Refund Car Calculator — Down Payment or Pay Down Your Car Loan">
+  <meta property="og:description" content="Use your tax refund on a car? Compare putting it down on a car you are buying with paying down the loan you have: payment change, interest saved and payoff date, after keeping a cash cushion.">
+  <meta property="og:url" content="https://autocalchub.com/tools/tax-refund-car-calculator.html">
+  <meta property="og:image" content="https://autocalchub.com/assets/img/og/tools-tax-refund-car-calculator.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Tax Refund Car Calculator: Down Payment or Pay Down Your Loan?">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-ZH1JYG24PK"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-ZH1JYG24PK');</script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5592663499707350" crossorigin="anonymous"></script>
+  <style>
+    .tool-page{max-width:820px;margin:0 auto;padding:3rem 2rem 5rem}
+    .tool-header{margin-bottom:2.5rem}
+    .tool-header h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(1.8rem,4vw,2.5rem);font-weight:700;letter-spacing:-0.02em;color:var(--charcoal);margin-bottom:0.5rem}
+    .tool-header p{color:var(--mid);font-size:1rem}
+    .calc-card{background:white;border:1px solid var(--border);border-radius:16px;padding:2rem;margin-bottom:1.5rem}
+    .calc-card h2{font-family:'Space Grotesk',sans-serif;font-size:1.1rem;font-weight:700;color:var(--charcoal);margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:2px solid var(--orange)}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+    .form-group{display:flex;flex-direction:column;gap:0.4rem}
+    label{font-size:0.85rem;font-weight:500;color:var(--mid)}
+    .hint{font-size:0.75rem;color:var(--light);line-height:1.5}
+    .input-wrap{position:relative}
+    .input-prefix,.input-suffix{position:absolute;top:50%;transform:translateY(-50%);font-size:0.9rem;color:var(--light);font-weight:500;pointer-events:none}
+    .input-prefix{left:0.875rem}
+    .input-suffix{right:0.875rem}
+    input[type="number"]{width:100%;padding:0.75rem 0.875rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.95rem;font-family:'Inter',sans-serif;color:var(--charcoal);background:white;transition:border-color 0.2s;-moz-appearance:textfield}
+    input[type="number"]::-webkit-outer-spin-button,input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+    input[type="number"]:focus,select:focus{outline:none;border-color:var(--orange)}
+    .has-prefix input{padding-left:2rem}
+    .has-suffix input{padding-right:3rem}
+    select{width:100%;padding:0.75rem 0.875rem;border:1.5px solid var(--border);border-radius:8px;font-size:0.95rem;font-family:'Inter',sans-serif;color:var(--charcoal);background:white;cursor:pointer}
+    .calc-btn{width:100%;margin-top:1.5rem;background:var(--navy);color:white;border:none;border-radius:8px;padding:0.875rem;font-size:1rem;font-weight:600;font-family:'Inter',sans-serif;cursor:pointer;transition:background 0.2s}
+    .calc-btn:hover{background:var(--navy-mid)}
+    .results{display:none}
+    .results.show{display:block;margin-top:2.25rem;padding-top:2rem;border-top:1px solid var(--border)}
+    .verdict-box{border-radius:12px;padding:1.75rem;margin-bottom:1.5rem;text-align:center;background:var(--navy)}
+    .verdict-box h3{font-family:'Space Grotesk',sans-serif;font-size:1.25rem;font-weight:700;color:white;margin:0 0 0.4rem}
+    .verdict-box .big{font-family:'Space Grotesk',sans-serif;font-size:2rem;font-weight:700;color:var(--orange);display:block;margin:0.5rem 0}
+    .verdict-box p{color:rgba(255,255,255,0.75);font-size:0.9rem;margin:0;line-height:1.6}
+    .two-col{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem}
+    .row{display:flex;justify-content:space-between;align-items:baseline;padding:0.55rem 0;border-bottom:1px solid var(--border);font-size:0.88rem;gap:1rem}
+    .row:last-child{border-bottom:none;font-weight:600;color:var(--charcoal);padding-top:0.75rem}
+    .row span:first-child{color:var(--mid)}
+    .row span:last-child{color:var(--charcoal);font-weight:500;white-space:nowrap}
+    .row.warn span:last-child{color:#c62828}
+    .row.good span:last-child{color:#2e7d32}
+    .note{background:var(--off-white);border-radius:10px;padding:1.25rem;font-size:0.88rem;color:var(--mid);line-height:1.7}
+    .note strong{color:var(--charcoal)}
+    .disclaimer{background:#fff8e6;border:1px solid #f0d585;border-radius:10px;padding:1.1rem 1.25rem;font-size:0.82rem;color:#7a5c00;line-height:1.6;margin-top:1rem}
+    .content-section h2{font-family:'Space Grotesk',sans-serif;font-size:1.4rem;font-weight:700;color:var(--charcoal);margin:2rem 0 0.75rem}
+    .content-section h3{font-size:1.05rem;font-weight:600;color:var(--charcoal);margin:1.5rem 0 0.5rem}
+    .content-section p,.content-section li{color:var(--mid);line-height:1.8;font-size:0.95rem}
+    .content-section ul,.content-section ol{margin:0.75rem 0 1rem 1.5rem}
+    .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:1.5rem 0;border-radius:8px}
+    table{width:100%;min-width:440px;border-collapse:collapse;font-size:0.9rem;margin:0}
+    th{background:var(--navy);color:white;padding:0.75rem 1rem;text-align:left;font-family:'Space Grotesk',sans-serif;font-weight:600}
+    td{padding:0.65rem 1rem;border-bottom:1px solid var(--border);color:var(--mid)}
+    tr:last-child td{border-bottom:none}
+    tr:nth-child(even) td{background:#fafafa}
+    @media(max-width:640px){.form-grid,.two-col{grid-template-columns:1fr}.row{flex-direction:column;align-items:flex-start;gap:0.15rem;padding:0.7rem 0}.row span:first-child{font-size:0.82rem;line-height:1.4}.row span:last-child{white-space:normal;font-size:0.95rem;color:var(--charcoal)}.row:last-child{padding-top:0.85rem}.calc-card{padding:1.5rem 1.25rem}table{font-size:0.82rem}th,td{padding:0.5rem 0.6rem}}
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "image": "https://autocalchub.com/assets/img/og/tools-tax-refund-car-calculator.jpg",
+    "name": "Tax Refund Car Calculator: Down Payment or Pay Down Your Loan?",
+    "url": "https://autocalchub.com/tools/tax-refund-car-calculator.html",
+    "description": "Shows what a tax refund does as a car down payment (payment and interest) or as extra principal on an existing car loan (interest saved and months cut), with a cash cushion and credit card comparison.",
+    "datePublished": "2026-12-07",
+    "dateModified": "2026-12-07",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AutoCalcHub",
+      "url": "https://autocalchub.com"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Home",
+        "item": "https://autocalchub.com/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 2,
+        "name": "Tools",
+        "item": "https://autocalchub.com/tools/"
+      },
+      {
+        "@type": "ListItem",
+        "position": 3,
+        "name": "Tax Refund Car Calculator: Down Payment or Pay Down Your Loan?",
+        "item": "https://autocalchub.com/tools/tax-refund-car-calculator.html"
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+<!-- HEADER:START -->
+<nav>
+  <a href="/" class="logo">Auto<span>Calc</span>Hub</a>
+
+  <ul class="nav-links" id="nav-links">
+    <li><a href="/tools/">Tools</a></li>
+    <li><a href="/blog/">Blog</a></li>
+    <li><a href="/glossary/">Glossary</a></li>
+    <li><a href="/about.html">About</a></li>
+  </ul>
+
+  <button class="nav-hamburger" id="nav-hamburger" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<!-- HEADER:END -->
+<div class="tool-page">
+  <div class="tool-header">
+    <h1>Tax Refund Car Calculator: Down Payment or Pay Down Your Loan?</h1>
+    <p>Put your refund toward a car you're buying, or toward the car loan you already have. The calculator shows what each choice does to your payment, your interest and your payoff date, after setting aside a cash cushion first.</p>
+  </div>
+
+  <div class="calc-card">
+    <h2>💵 Your Refund</h2>
+    <div class="form-grid">
+      <div class="form-group">
+        <label for="mode">What You Want to Do</label>
+        <select id="mode">
+          <option value="buy" selected>Put it down on a car I'm buying</option>
+          <option value="pay">Pay down my current car loan</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="refund">Tax Refund</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="refund" value="3273" min="0" step="50"></div>
+        <span class="hint">Average refund in the 2026 filing season: $3,273 (IRS, through May 1).</span>
+      </div>
+      <div class="form-group">
+        <label for="keep">Keep as a Cash Cushion</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="keep" value="1000" min="0" step="100"></div>
+        <span class="hint">Money you hold back for repairs or an insurance deductible.</span>
+      </div>
+      <div class="form-group mA">
+        <label for="price">Amount You'd Finance Without the Refund</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="price" value="28000" min="0" step="500"></div>
+        <span class="hint">Price plus tax and fees, minus any other down payment or trade-in.</span>
+      </div>
+      <div class="form-group mA">
+        <label for="vtype">New or Used</label>
+        <select id="vtype"><option value="used" selected>Used</option><option value="new">New</option></select>
+      </div>
+      <div class="form-group mA">
+        <label for="rateA">Loan APR</label>
+        <div class="input-wrap has-suffix"><input type="number" id="rateA" value="11.16" min="0" step="0.01"><span class="input-suffix">%</span></div>
+        <span class="hint">Q3 2026 averages: 11.16% used, 6.36% new (Experian).</span>
+      </div>
+      <div class="form-group mA">
+        <label for="termA">Loan Term</label>
+        <select id="termA"><option value="36">36 months</option><option value="48">48 months</option><option value="60" selected>60 months</option><option value="72">72 months</option><option value="84">84 months</option></select>
+      </div>
+      <div class="form-group mB" style="display:none">
+        <label for="bal">Current Loan Balance</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="bal" value="18000" min="0" step="500"></div>
+      </div>
+      <div class="form-group mB" style="display:none">
+        <label for="rateB">Current Loan APR</label>
+        <div class="input-wrap has-suffix"><input type="number" id="rateB" value="11.16" min="0" step="0.01"><span class="input-suffix">%</span></div>
+      </div>
+      <div class="form-group mB" style="display:none">
+        <label for="left">Months Left on the Loan</label>
+        <div class="input-wrap has-suffix"><input type="number" id="left" value="48" min="1" max="96" step="1"><span class="input-suffix">mo</span></div>
+        <span class="hint">Your payment stays the same; the extra goes to principal.</span>
+      </div>
+      <div class="form-group">
+        <label for="card">Credit Card Balance You Carry (optional)</label>
+        <div class="input-wrap has-prefix"><span class="input-prefix">$</span><input type="number" id="card" value="0" min="0" step="100"></div>
+      </div>
+      <div class="form-group">
+        <label for="cardApr">Credit Card APR</label>
+        <div class="input-wrap has-suffix"><input type="number" id="cardApr" value="22" min="0" step="0.1"><span class="input-suffix">%</span></div>
+        <span class="hint">Only used if you entered a card balance.</span>
+      </div>
+    </div>
+
+    <div class="results" id="results">
+      <div class="verdict-box">
+        <h3 id="vTitle"></h3>
+        <span class="big" id="vBig"></span>
+        <p id="vSub"></p>
+      </div>
+      <div class="two-col">
+        <div class="calc-card" style="margin:0">
+          <h2 id="c1h">Without the Refund</h2>
+          <div class="row"><span id="l1">Amount financed</span><span id="a1"></span></div>
+          <div class="row"><span id="l2">Monthly payment</span><span id="a2"></span></div>
+          <div class="row"><span id="l3">Total interest</span><span id="a3"></span></div>
+          <div class="row"><span id="l4">Paid off in</span><span id="a4"></span></div>
+        </div>
+        <div class="calc-card" style="margin:0">
+          <h2 id="c2h">With the Refund</h2>
+          <div class="row"><span id="m1">Amount financed</span><span id="b1"></span></div>
+          <div class="row"><span id="m2">Monthly payment</span><span id="b2"></span></div>
+          <div class="row"><span id="m3">Total interest</span><span id="b3"></span></div>
+          <div class="row"><span id="m4">Paid off in</span><span id="b4"></span></div>
+        </div>
+      </div>
+      <div class="note" id="mainNote"></div>
+      <div class="disclaimer">⚠️ <strong>Estimates.</strong> Payments use standard amortization at the rate you enter; your lender's figures may differ slightly. Check that your loan has no prepayment penalty and that extra payments go to principal. This is a planning tool, not financial advice.</div>
+    </div>
+  </div>
+
+  <div class="content-section">
+    <h2>Down Payment or Extra Payment: What Each Does</h2>
+    <p>Both choices take the same dollars out of a loan, so both save interest. They pay you back differently. A <strong>down payment</strong> lowers the amount you borrow, so your monthly payment drops from the first month. An <strong>extra payment</strong> on a loan you already have leaves the payment where it is and ends the loan sooner. Which is worth more depends mostly on the interest rate: a dollar kept off an 11% loan saves nearly twice as much as a dollar kept off a 6% loan.</p>
+
+    <h2>What the Average Refund Does</h2>
+    <p>The average refund in the 2026 filing season was $3,273, according to IRS filing statistics through May 1. Here is that refund at Experian's Q3 2026 average rates, without holding anything back:</p>
+    <div class="table-wrap">
+      <table style="min-width:0;">
+        <thead><tr><th>Use</th><th>Payment</th><th>Interest saved</th></tr></thead>
+        <tbody>
+          <tr><td>Down on a $28,000 used-car loan, 11.16%, 60 mo</td><td>−$71/mo</td><td>$1,012</td></tr>
+          <tr><td>Down on a $40,000 new-car loan, 6.36%, 60 mo</td><td>−$64/mo</td><td>$557</td></tr>
+          <tr><td>Extra on an $18,000 balance, 11.16%, 48 mo left</td><td>Same; ends 10 mo early</td><td>$1,610</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The extra payment saves more interest in that example because it comes off a higher-rate balance and stays off it for the rest of the loan, while a down payment's saving is spread across smaller payments. In practice the choice usually makes itself: if you're buying, the refund goes down; if you're not, it can go against the loan you have.</p>
+
+    <h2>Pay Off Expensive Debt First</h2>
+    <p>Credit card interest runs far above any car-loan rate on this page. If you carry a card balance, putting the refund there usually saves more than either option above, and the calculator shows that comparison when you enter one.</p>
+
+    <h2>Keep Some of It</h2>
+    <p>A refund that goes entirely into a car leaves nothing for the first repair, the insurance deductible or registration. Holding back $500 to $1,000 costs very little: at 11% for five years, $1,000 less down adds about $22 a month.</p>
+
+    <p>The full guide, including timing your purchase around when refunds arrive, is in <a href="../blog/should-you-use-tax-refund-on-car.html" style="color:var(--orange);text-decoration:none;">Should You Use Your Tax Refund on a Car?</a></p>
+
+    <div class="sources" style="margin-top:2rem;font-size:0.85rem;line-height:1.7;color:var(--mid);">
+      <h3 style="margin:0 0 0.5rem;font-size:0.95rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--charcoal);">Sources</h3>
+      <ul style="margin:0;padding-left:1.25rem;">
+        <li><a href="https://www.irs.gov/vi/newsroom/filing-season-statistics-for-week-ending-may-1-2026" rel="noopener" target="_blank" style="color:var(--orange);text-decoration:none;">IRS — 2026 filing season statistics (week ending May 1, 2026)</a></li>
+        <li><a href="https://www.cbtnews.com/?p=256583" rel="noopener" target="_blank" style="color:var(--orange);text-decoration:none;">Experian State of the Automotive Finance Market, Q3 2026 — average rates and payments (via CBT News)</a></li>
+      </ul>
+    </div>
+    <div style="background:var(--off-white);border-radius:12px;padding:1.5rem;margin-top:2rem;">
+      <h3 style="margin:0 0 0.75rem;font-size:1rem;font-family:'Space Grotesk',sans-serif;font-weight:700;color:var(--charcoal);">Related Guides &amp; Tools</h3>
+      <ul style="margin:0;padding-left:1.25rem;color:var(--mid);font-size:0.9rem;line-height:1.8;">
+        <li><a href="../blog/should-you-use-tax-refund-on-car.html" style="color:var(--orange);text-decoration:none;">Should You Use Your Tax Refund on a Car?</a></li>
+        <li><a href="car-down-payment-calculator.html" style="color:var(--orange);text-decoration:none;">Car Down Payment Calculator</a></li>
+        <li><a href="car-early-payoff-calculator.html" style="color:var(--orange);text-decoration:none;">Car Early Payoff Calculator</a></li>
+        <li><a href="../blog/how-much-should-i-put-down-on-a-car.html" style="color:var(--orange);text-decoration:none;">How Much Should You Put Down on a Car?</a></li>
+        <li><a href="../blog/how-to-pay-off-car-loan-early.html" style="color:var(--orange);text-decoration:none;">How to Pay Off a Car Loan Early</a></li>
+        <li><a href="car-loan-interest-deduction-calculator.html" style="color:var(--orange);text-decoration:none;">Car Loan Interest Deduction Calculator</a></li>
+        <li><a href="car-loan-calculator.html" style="color:var(--orange);text-decoration:none;">Car Loan Calculator</a></li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER:START -->
+<footer>
+  <div class="footer-inner">
+    <a href="/" class="footer-logo">Auto<span>Calc</span>Hub</a>
+    <div class="footer-links">
+      <a href="/about.html">About</a>
+      <a href="/methodology.html">How We Calculate</a>
+      <a href="/editorial-policy.html">Editorial Policy</a>
+      <a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a>
+      <a href="/blog/">Blog</a>
+      <a href="/glossary/">Glossary</a>
+    </div>
+    <p class="footer-copy">© 2026 autocalchub.com · For informational use only</p>
+  </div>
+</footer>
+<!-- FOOTER:END -->
+<script src="../assets/js/components.js"></script>
+<script>
+function money(x){ return (x < 0 ? '-$' : '$') + Math.round(Math.abs(x)).toLocaleString('en-US'); }
+function pmt(P, r, n){ if (P <= 0) return 0; var i = r / 1200; return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n)); }
+function run(bal, r, pay){ var i = r / 1200, m = 0, intr = 0; while (bal > 0.005 && m < 1200){ var it = bal * i; intr += it; bal = bal + it - pay; m++; } return {m: m, i: intr}; }
+function mo(m){ var y = Math.floor(m / 12), r = m % 12; return ((y ? y + ' yr ' : '') + (r ? r + ' mo' : (y ? '' : '0 mo'))).trim(); }
+function v(id){ return parseFloat(document.getElementById(id).value) || 0; }
+function set(id, t){ document.getElementById(id).textContent = t; }
+function calculate(){
+  var mode = document.getElementById('mode').value;
+  document.querySelectorAll('.mA').forEach(function(e){ e.style.display = mode === 'buy' ? '' : 'none'; });
+  document.querySelectorAll('.mB').forEach(function(e){ e.style.display = mode === 'pay' ? '' : 'none'; });
+  var refund = v('refund'), keep = Math.min(v('keep'), refund), use = refund - keep;
+  var card = v('card'), cardApr = v('cardApr');
+  var cardNote = '';
+  if (card > 0 && use > 0) {
+    var toCard = Math.min(card, use), yr = toCard * cardApr / 100;
+    cardNote = '<br><br><strong>Your credit card:</strong> putting ' + money(toCard) + ' toward a ' + cardApr + '% card balance saves about ' + money(yr) + ' in interest over the next year alone. At card rates that usually beats the car-loan saving above, so consider clearing the card first.';
+  }
+  var vT = document.getElementById('vTitle'), vB = document.getElementById('vBig'), vS = document.getElementById('vSub');
+  if (mode === 'buy') {
+    var P = v('price'), r = v('rateA'), n = parseInt(document.getElementById('termA').value, 10), used = document.getElementById('vtype').value === 'used';
+    use = Math.min(use, P);
+    var p0 = pmt(P, r, n), p1 = pmt(P - use, r, n), i0 = p0 * n - P, i1 = p1 * n - (P - use);
+    set('c1h', 'Without the Refund'); set('c2h', 'With ' + money(use) + ' Down');
+    set('l1','Amount financed'); set('l2','Monthly payment'); set('l3','Total interest'); set('l4','Total of payments');
+    set('m1','Amount financed'); set('m2','Monthly payment'); set('m3','Total interest'); set('m4','Total of payments');
+    set('a1', money(P)); set('a2', money(p0)); set('a3', money(i0)); set('a4', money(p0 * n));
+    set('b1', money(P - use)); set('b2', money(p1)); set('b3', money(i1)); set('b4', money(p1 * n));
+    var pct = P > 0 ? use / P * 100 : 0, target = used ? 10 : 20;
+    vT.textContent = 'Put ' + money(use) + ' Down'; vB.textContent = '−' + money(p0 - p1) + '/mo';
+    vS.textContent = 'Your payment drops from ' + money(p0) + ' to ' + money(p1) + ' and you pay ' + money(i0 - i1) + ' less interest over ' + n + ' months. That\'s ' + pct.toFixed(1) + '% down on this loan' + (pct >= target ? ', at or above the usual ' + target + '% target for a ' + (used ? 'used' : 'new') + ' car.' : ' — the usual target for a ' + (used ? 'used' : 'new') + ' car is ' + target + '%, so plan on a little more cash or a smaller loan.');
+    document.getElementById('mainNote').innerHTML = '<strong>How this was calculated:</strong> ' + money(refund) + ' refund − ' + money(keep) + ' cushion = ' + money(use) + ' down. Payment at ' + r + '% over ' + n + ' months: ' + money(P) + ' → ' + money(p0) + '/mo; ' + money(P - use) + ' → ' + money(p1) + '/mo. Interest = total of payments − amount financed.' + cardNote;
+  } else {
+    var B = v('bal'), r2 = v('rateB'), L = Math.max(1, Math.round(v('left')));
+    use = Math.min(use, B);
+    var pay = pmt(B, r2, L), a = run(B, r2, pay), b = run(B - use, r2, pay);
+    set('c1h', 'Paying as Scheduled'); set('c2h', 'With ' + money(use) + ' Extra Now');
+    set('l1','Balance'); set('l2','Monthly payment'); set('l3','Interest still to pay'); set('l4','Paid off in');
+    set('m1','Balance'); set('m2','Monthly payment'); set('m3','Interest still to pay'); set('m4','Paid off in');
+    set('a1', money(B)); set('a2', money(pay)); set('a3', money(a.i)); set('a4', mo(a.m));
+    set('b1', money(B - use)); set('b2', money(pay) + ' (same)'); set('b3', money(b.i)); set('b4', mo(b.m));
+    vT.textContent = 'Pay ' + money(use) + ' Extra Toward Principal'; vB.textContent = money(a.i - b.i) + ' saved';
+    vS.textContent = 'Keeping the same ' + money(pay) + ' payment, your loan ends ' + (a.m - b.m) + ' months early and you pay ' + money(a.i - b.i) + ' less interest. Those ' + (a.m - b.m) + ' payment-free months are worth about ' + money((a.m - b.m) * pay) + ' of cash flow at the end.';
+    document.getElementById('mainNote').innerHTML = '<strong>How this was calculated:</strong> the payment for ' + money(B) + ' at ' + r2 + '% over ' + L + ' months is ' + money(pay) + '. Applying ' + money(use) + ' to principal today and keeping that payment pays the loan off in ' + b.m + ' months instead of ' + a.m + '. Ask your lender to apply the payment to principal, not to next month\'s bill.' + cardNote;
+  }
+  document.getElementById('results').className = 'results show';
+}
+['mode','refund','keep','price','vtype','rateA','termA','bal','rateB','left','card','cardApr'].forEach(function(id){ var e = document.getElementById(id); e.addEventListener('input', calculate); e.addEventListener('change', calculate); });
+document.getElementById('vtype').addEventListener('change', function(){ document.getElementById('rateA').value = this.value === 'used' ? '11.16' : '6.36'; calculate(); });
+calculate();
+</script>
+</body>
+</html>

@@ -1802,11 +1802,43 @@ Bing 8/30에 **대형 SUV·트럭 오너 쿼리가 늘고 있었음**("gmc subur
 - verify.py ALL PASS(157 files, sitemap 156), 모바일 390px 전체 157페이지 넘침 0, 신규 글 표 4개 모바일 폭 맞춤.
 
 ### ⚠️ 다음 세션 필독
-1. **구글 크롤링됨-미색인 33개의 정체** — 표에 주소가 나오면 위 판단 기준대로 처리.
+1. ~~구글 크롤링됨-미색인 33개의 정체~~ → 12/7 확인: GSC 차트 마지막 점의 일시 값(가짜 신호). 6-40 참고.
 2. gas-tank 툴 CTR(노출 급증·클릭 정체) — 신규 글·차종 선택 반영 후 변화 확인. 개선 안 되면 title/description 차종 키워드 보강 검토.
 3. MPG 글 CTR, salary 순위(rolling 리포트 단순 비교).
 4. 가스값: AAA 공식 주간 발표 확인, ±7% 넘으면 클러스터 갱신(신규 차종 글 표·본문 금액 포함 — 생성 스크립트 없이 손으로 하면 28행×계산 많으니 `tank×가격` 재계산 스크립트로).
 5. 후보 유지: 보험 "collision vs comprehensive deductible", 금리 갱신(Freddie Mac·Experian Q3).
+
+## 6-40. 12/7 주간 세션: 세금 환급 클러스터(툴+블로그) 신규 + 작업 스크립트 저장소 이전
+
+### ⚠️ 작업 도구 위치 변경 (컨테이너 교체로 스크래치 스크립트 소실 → 재작성해 **저장소에 보관**)
+- `scripts/verify.py` — 태그 균형·커스텀 태그·JSON-LD·canonical·사이트맵 포함/누락·중복 title·깨진 내부 링크·고아 페이지. `python3 scripts/verify.py`
+- `scripts/mkpage.py` — `build(kind, slug, title_tag, desc, name, ld_desc, date, content, script='')`. 템플릿: blog=자기부담금 글, tool=자기부담금 툴. 만든 뒤 반드시 `python3 scripts/og/make_og.py <경로>`.
+- `scripts/sweep.js` — 390px 모바일 넘침 + JS 오류 전수 검사. 저장소 루트에서 `python3 -m http.server 8777 &` 후 `node scripts/sweep.js [경로일부]`.
+- `scripts/charts.py`(데이터 차트), `scripts/og/`(대표 이미지) 기존 그대로. `scripts/`는 Jekyll 빌드 제외 폴더.
+
+### 자료 판독
+- **구글**: 발견됨 129(변화 없음), 크롤링됨-미색인 3. 이번 차트도 **마지막 날(12/4)만 33**, 그 전날까지 3 → 11/30에 본 "3→33 급증"은 **GSC 차트 마지막 점의 일시 값(가짜 신호)**. 다음부터 마지막 점 하나만 튄 건 무시. 색인 추정 ~23개 그대로. 구글 첫 클릭(홈 2, 감가상각 툴 1), 툴 몇 개 5~7위.
+- **Bing**(rolling): 페이지 노출·클릭 정체(salary 2,979/95·4.34위, MPG 2,445/7, gas-tank 2,351/31, fill-up 1,696/17). 키워드 합계 2,907/237(지난주 2,882/242). 신규 검색어: "how much is half/quarter tank of gas", "is 23 mpg good", "hidden car fees at dealership", "30% salary max for car installment".
+- **GA4(11/9~12/6)**: 활성 726. 404 조회 276→**313(+37, 새 404 계속 발생)**. 12/2 신규 41·11/30 37 등 직접유입 소폭 스파이크. google/organic 1·openai 1 첫 등장.
+- **가스값**: AAA 12/3 주간 $3.50(12/4 $3.4956), 1년 전 $2.99. 사이트 $3.72 대비 −5.9% → 규칙(±7%)상 갱신 안 함. **$3.46 이하로 가면 전체 갱신**(차종별 27개 표 포함).
+- **Experian Q3 2026(12/3 발표)**: 평균 금리 신차 6.36%·중고 11.16%, 평균 월납 $773·$551, 중고 대출액 $28,358. **신용등급별 표는 PDF에 숫자 없음** → Ask Experian 블로그가 등급별 Q3 수치로 갱신되면 사이트의 Q2 등급표(사전승인·연체·코사이너·좋은 금리 글 등) 일괄 갱신할 것.
+
+### 작업
+1. **신규 `tools/tax-refund-car-calculator.html`**(Buying & Financing, 💵) — 모드 2개: ①사는 차 다운페이먼트(환급−쿠션 → 월납 감소·이자 절감·다운 비율 vs 중고 10%/신차 20%) ②기존 대출 원금 상환(같은 월납 유지 → 이자 절감·단축 개월). 신용카드 잔액 입력 시 카드 우선 비교. 기본값: 환급 $3,273(IRS 2026 시즌 5/1 기준 평균), 쿠션 $1,000, 중고 11.16%/신차 6.36%(차종 선택 시 자동 전환).
+2. **신규 `blog/should-you-use-tax-refund-on-car.html`**(Financing) — 평균 환급 $3,273(전년 동기 $2,947)의 대출액별 다운 비율표, 금리별 월납·이자 표($28k 중고 60/72개월, $40k 신차), "Should I use my tax refund to pay off my car loan?"($18k·11.16%·48개월 → 10개월 단축·$1,610), 카드·쿠션 우선, PATH Act 환급 보류(EITC/ACTC 2월 중순), "tax refund specials"/BHPH 경고, 신차 이자공제 연결.
+   - 키워드/경쟁: "tax refund car down payment"는 Autotrader·Bankrate·Edmunds·KBB·CarGurus·Santander가 점령 → **"다운페이먼트 vs 기존 대출 상환" 비교 계산 + 현재 금리 수치**로 차별, 롱테일 "should I use my tax refund to pay off my car", "tax refund down payment or pay off loan". 1~3월 세금 시즌 수요 대비 선발행(Bing 반영 2~4주).
+   - 검증: 툴 4시나리오 ↔ 파이썬 일치(월납·이자·단축 개월·카드 이자).
+3. 통합: 블로그 허브 96(Financing 칩 32)·툴 허브 49(Buying & Financing 칩 27)·홈 g-financing 그룹·히어로 49/96·최신 카드·sitemap 158·llms·og. 관련글: 다운페이먼트 글(+본문 "tax refunds" 문맥 링크)·조기상환 글·조기상환 툴·다운페이먼트 툴. 30일 지난 New 배지 1개 제거(cosigner refinance).
+
+### 검증
+- verify.py ALL PASS(159 files, sitemap 158), sweep 159페이지 넘침·JS 오류 0, 신규 툴/글 모바일 스크린샷 확인.
+
+### ⚠️ 다음 세션 필독
+1. 가스값 $3.46 이하 여부(AAA 목요일 주간 발표) → 넘으면 전체 갱신.
+2. Experian Q3 등급별 금리 공개 여부 → 사이트 등급표 일괄 갱신.
+3. 404 계속 증가(313) — 경로 확인은 사용자 GA4 "페이지 경로"로만 가능(이미 안내함, 재요청 금지 수준으로 짧게만).
+4. 세금 시즌 연계: 1월 중 이자공제 툴·글을 2026 과세연도 신고 기준으로 점검(Schedule 1-A 등 IRS 최종 서식 확인).
+5. 후보: "collision vs comprehensive deductible", "half/quarter tank cost" 표(gas-tank 툴 보강).
 
 ## 9. GitHub 작업 방식 안내 (신규 세션 시작 시 참고)
 
