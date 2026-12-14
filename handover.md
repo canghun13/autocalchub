@@ -1840,6 +1840,37 @@ Bing 8/30에 **대형 SUV·트럭 오너 쿼리가 늘고 있었음**("gmc subur
 4. 세금 시즌 연계: 1월 중 이자공제 툴·글을 2026 과세연도 신고 기준으로 점검(Schedule 1-A 등 IRS 최종 서식 확인).
 5. 후보: "collision vs comprehensive deductible", "half/quarter tank cost" 표(gas-tank 툴 보강).
 
+## 6-41. 12/14 주간 세션: 가스값 $3.46 전면 갱신 + 반 탱크 글 신규 + 차종 27→35
+
+### 자료 판독
+- **구글**: 발견됨 129·크롤링됨 3 그대로(차트 마지막 점도 정상). 노출 페이지 소수, 툴 몇 개 5~7위(affordability 4.8, loan 7.1, fuel cost 5.6, insurance estimator 6.4). 클릭 0~1/일. 변화 없음.
+- **Bing**(rolling): salary 2,946/91·4.39위(완만 하락 지속), gas-tank 2,584/32(노출 계속 증가), MPG 2,343/7, fill-up 1,697/13(CTR 0.77%로 하락), 신규 차종 글 15/1. 키워드 합계 2,937/227(지난주 2,907/237).
+  - **신규 검색어 신호: "how much is half a tank (of gas)" 4노출 2클릭, "half tank $40", "quarter tank of gas cost", "$3.27 gal half tank" 등 반/쿼터 탱크 질문 다수 클릭** → 이번 세션 신규 글. 차종 질문도 계속(Highlander, Altima, Pathfinder, Telluride, Crosstrek, Compass, Malibu, Golf, Civic).
+- **GA4(11/16~12/13)**: 활성 619, 404 221(11/15·16 급증분이 기간에서 빠지는 중), bing 66 세션.
+- **AAA 12/10 주간 발표: $3.46(정확히 $3.4631)**, 한 달 전 $3.98, 1년 전 $2.94. 디젤 $5.38(12/10). 12/5 기준 중급 $4.02·고급 $4.41(→ 고급-일반 차 $0.93, 중급 차 $0.54), 주별 범위 약 $2.84~$5.56(AAA 지도 범례).
+
+### 작업
+1. **가스값 $3.72 → $3.46 전면 갱신**(±7% 규칙 도달) — 16페이지 파생 수치 전부 재계산 + 차트 + 홈 카드 + editorial-policy 정정 이력.
+   - gas-tank 툴 `PRICE = {regular:3.46, mid:4.00, premium:4.39, diesel:5.38}`, 힌트·주별 문장 12/5 AAA 지도 범위로(옛 11/1 NC/CA 수치 교체), 등급 문장 12/5 AAA 값, "Grade changes the price by about a quarter"(고급 27%).
+   - fill-up 글: 범위 $42~$69, 표/차트, 월 $148, 연간 $1,483/$1,996/$2,595, 1년 전 $2.94 비교(+$390), 디젤 12/10 $5.38(갭 $1.91, 손익분기 34 MPG), 고급 12/5 $4.41 vs $3.48.
+   - **EV vs gas: 5년 가솔린 우위 $7,030(이전 $6,510), 2만 마일·5년 RAV4 $2,550 저렴, 1.5만 마일·8년 가솔린 $1,360 앞섬**.
+   - MPG 글: 숫자 조회표 30행·달러 표 재계산(스크립트 정규식), JS `GAS=3.46`, EPA $4.15 환산 ×1.2.
+   - ⚠️ 다음 갱신 기준: $3.46 대비 ±7% = **$3.22 이하 또는 $3.70 이상**.
+2. **신규 `blog/how-much-is-half-a-tank-of-gas.html`**(Running Costs) — 탱크 크기별(10~36gal) ¼·½·¾·만탱크 비용표, 인기 20개 모델 ½·¼→만탱크 표, $20~$60로 채워지는 비율표(12.4/14.5/24gal), 쿼터 탱크 = 경고등 근처, 게이지 비선형, 쿼터 주유 여부는 기존 글로 연결, 고급·디젤. gas-tank 툴 H2 "How Much Is Half a Tank"와 겹치지만 툴은 계산기, 글은 즉답 표로 역할 분리 + 상호 링크.
+3. **차종별 주유비 글 27 → 35개 모델**(전부 KBB 사양 직접 확인): Ford Ranger SuperCrew 18gal·21MPG(Raptor 17), Chevrolet Traverse 21.7·21, Ford Bronco 20.8·17~20(Raptor 15 제외), **Kia Telluride는 2026 연식이 없어 2027 모델** 18.8·20~22, Nissan Pathfinder 18.5·21~23, Subaru Crosstrek(가솔린) 16.6·29, Jeep Compass 13.5·26, Nissan Altima 16·28. Highlander/Pathfinder/Altima H2 신설. 전체 $3.46 재계산(표는 스크립트로 재생성), 크기표 가격 열 $3.00/$3.46/$4.00/$5.00. 제목·허브 카드·llms·문맥 링크의 "27" 전부 35로. gas-tank 툴 드롭다운에도 8개 추가(36옵션, Silverado만 MPG 미지정).
+4. 통합: 블로그 허브 97(Running Costs 칩 15)·Latest·홈 히어로 97·최신 카드·sitemap 159·llms·og. 관련글: gas-tank 툴(+본문 문맥 링크)·쿼터탱크 글·fill-up 글·차종 글. 30일 지난 New 배지 1개 제거(will-cosigning).
+
+### 검증
+- verify.py ALL PASS(160 files, sitemap 159), sweep 160페이지 넘침·JS 오류 0, 신규 글 표 3개·차종 글 표 4개 모바일 폭 맞춤, 드롭다운 Altima 선택 → 16gal·28MPG·$3.46.
+- `grep -rn '3\.72'` = 정정 이력 1건만 남음(정상).
+
+### ⚠️ 다음 세션 필독
+1. 가스값 $3.22 이하/$3.70 이상 → 전체 갱신(이번 세션 스크립트 `sub()` 쌍 방식 참고, 차종 글은 표 재생성).
+2. Experian Q3 등급별 금리 공개 여부(아직 미공개) → 등급표 일괄 갱신.
+3. 세금 시즌: 1월 중 이자공제 툴·글 2026 과세연도 기준 점검, 세금 환급 글 반응 확인.
+4. 반 탱크 글·차종 35개 글 Bing 반응, fill-up 글 CTR(0.77%) 추이.
+5. 후보: "collision vs comprehensive deductible".
+
 ## 9. GitHub 작업 방식 안내 (신규 세션 시작 시 참고)
 
 - 이 저장소는 사용자가 매 세션 GitHub Personal Access Token을 직접 발급해서 대화 중에 전달하는 방식으로 운영됨. 토큰이 없으면 clone은 되지만(public repo) push는 불가.
